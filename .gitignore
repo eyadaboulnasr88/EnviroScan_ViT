@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Jupyter / editors / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+cache/
+
+# Datasets and generated image collections
+data/
+datasets/
+UAVVaste/
+UAVVaste*/
+VisDrone/
+VisDrone*/
+raw_data/
+processed_data/
+synthetic_data/
+*.zip
+*.tar
+*.tar.gz
+
+# Model weights and deployment artifacts
+*.pt
+*.pth
+*.onnx
+*.engine
+*.trt
+
+# Training outputs
+runs/
+wandb/
+lightning_logs/
+checkpoints/
+outputs/
