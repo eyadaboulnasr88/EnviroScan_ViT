@@ -52,7 +52,6 @@ figure{margin:0 0 22px}figcaption{font-weight:600;margin-bottom:8px}svg text{fon
 .drop{display:grid;gap:6px;text-align:center;padding:44px 20px;border:2px dashed #aab7ac;border-radius:var(--r);background:var(--card);cursor:pointer;position:relative}
 .drop strong{font-size:19px;color:var(--ink);overflow-wrap:anywhere}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}.drop.over,.drop:focus-within{border-color:var(--green)}
 #job{margin-top:18px}#jobText{margin-top:8px}.emptybox{text-align:center;padding:80px 20px}
-.construction{background:var(--card);border-radius:var(--r);overflow:hidden;padding:0 32px 32px}.stripe{display:block;height:18px;margin:0 -32px 28px;background:repeating-linear-gradient(135deg,#f2b632 0 18px,#17251e 18px 36px)}
 .leaflet-container{font:inherit}.leaflet-popup-content img{width:120px;display:block;border-radius:4px;margin-bottom:6px}
 @media(max-width:900px){.stage,.cols{grid-template-columns:minmax(0,1fr)}.stage{height:auto}.screen{height:62vh}.stage .mapbox{height:50vh}.model{margin-left:0}main{padding:16px}.top{padding:10px 16px;gap:12px}.exports{margin-left:0}.row{flex-wrap:wrap}}
 @media print{.top,.exports,.layers,.feedhead .note,.feedhead label,.acts,#more{display:none!important}main{padding:0}body{background:#fff}.find,figure,.mapbox{break-inside:avoid}.feed.grid{grid-template-columns:repeat(6,1fr)}.cols{grid-template-columns:1fr 1fr}}

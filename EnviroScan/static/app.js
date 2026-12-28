@@ -332,7 +332,7 @@ async function sendFile(ev) {
 
 /* ---------- pages ---------- */
 function route() {
-  const [name, id] = location.hash.slice(1).split('/'), page = ['live', 'upload', 'survey', 'phone'].includes(name) ? name : 'live';
+  const [name, id] = location.hash.slice(1).split('/'), page = ['live', 'upload', 'survey'].includes(name) ? name : 'live';
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === page));
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   scrollTo(0, 0);
@@ -341,7 +341,7 @@ function route() {
 }
 async function init() {
   conf = await api('/api/state');
-  $('model').replaceChildren(...conf.models.map(m => el('option', { value: m.id, disabled: !m.available, textContent: m.name + (m.available ? '' : ' (no weights yet)') })));
+  $('model').replaceChildren(...conf.models.filter(m => m.available).map(m => el('option', { value: m.id, textContent: m.name })));
   const def = conf.models.find(m => m.id === conf.default_model && m.available) || conf.models.find(m => m.available); if (def) $('model').value = def.id;
   $('lat').value = conf.start.lat; $('lon').value = conf.start.lon; $('heading').value = conf.start.heading; $('height').value = conf.height_m;
   liveMap = new SurveyMap('map'); liveMap.reset(conf.start);

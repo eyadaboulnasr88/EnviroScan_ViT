@@ -46,7 +46,7 @@ class Detector:
         self.id, self.m = model_id, CFG["models"][model_id]
         path = ROOT / self.m["path"]
         if not path.exists():
-            raise FileNotFoundError(f"{self.m['name']} has no weights yet. Put them at {self.m['path']}")
+            raise FileNotFoundError(f"The model file {self.m['path']} is missing.")
         self.model, self.device = YOLO(str(path)), device()
         self.lock = threading.Lock()
         self.run([np.full((640, 640, 3), 114, np.uint8)])  # warm up

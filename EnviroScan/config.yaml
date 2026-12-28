@@ -10,32 +10,13 @@ models:
     cm_px: 0.874
     mode: whole
     conf: 0.505
-  M2_VISDRONE:
-    name: M2 with VisDrone
-    path: models/m2_visdrone.pt
-    cm_px: 0.874
-    mode: whole
-    conf: 0.427
-  M2:
-    name: M2 no VisDrone
-    path: models/m2.pt
-    cm_px: 0.874
-    mode: whole
-    conf: 0.53
   R2:
     name: R2
     path: models/r2.pt
     cm_px: 2.0
     mode: tiles
     conf: 0.13
-  # G1: scale and cut-off are not final. Fill in conf after training, then uncomment.
-  # G1:
-  #   name: G1
-  #   path: models/g1.pt
-  #   cm_px: 1.4
-  #   mode: whole
-  #   conf: 0.5
-default_model: R2      # best on the 3.5 m iPhone test clip; see README
+default_model: R2      # finds the most litter in the 3.5 m iPhone demo clip
 
 camera:
   # Measured on the 3.5 m iPhone footage (0.5x lens). The short side is the

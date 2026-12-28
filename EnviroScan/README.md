@@ -5,16 +5,14 @@ Finds street litter in video filmed from above, counts each piece once and puts 
 - **Live video**: a second laptop (the virtual drone) streams a recorded walk with a simulated location.
 - **Photo or video**: analyse an uploaded file.
 - **Dashboard**: totals, area covered, hotspots, clean-up route, review and exports for every survey.
-- **Phone camera**: placeholder, under construction.
 
 ## Demo with two laptops
 
 **Ground station laptop** (needs `brew install ffmpeg`)
 
-1. Turn a video into a flight. This also creates the simulated location track:
-   `.venv/bin/python tools/prepare_flight.py ~/Desktop/Test_Data/IMG_7274.MOV --name street-1`
-2. Copy the whole `drone` folder to the other laptop (AirDrop or USB). Leave out `drone/.venv` if it exists.
-3. Double-click `start_ground_station.command`. The site opens at http://localhost:8000.
+1. Copy the whole `drone` folder to the other laptop (AirDrop or USB). Leave out `drone/.venv` if it exists.
+2. Double-click `start_ground_station.command`. The site opens at http://localhost:8000. The first start
+   installs the packages, which can take several minutes.
 
 **Virtual drone laptop** (needs Python 3.10 or newer)
 
@@ -32,6 +30,16 @@ on the drone screen. The background map needs internet; the flight, dots and gro
 Start only the ground station and press **Use this laptop as the drone**. The site starts the virtual
 drone on its own port (8770, set in `config.yaml`) and streams from it in the same way. Press
 **Open drone screen** to show the drone's side in a second window. This drone is not visible on the network.
+
+## Models and demo flight
+
+Two trained models are included in `models/`: **R2** (the default) and **M1**. Choose one at the top right of
+the site. Their scales and cut-offs are in `config.yaml`.
+
+A demo flight, `street-1`, is included in `drone/flights/`. To make a flight from another video, which also
+creates its simulated location track:
+
+`.venv/bin/python tools/prepare_flight.py path/to/video.MOV --name street-2`
 
 ## How it works
 

@@ -74,7 +74,7 @@ def check_model(mid):
     if not m:
         raise HTTPException(400, "Unknown model.")
     if not m["available"]:
-        raise HTTPException(400, f"{m['name']} has no weights yet. Put them at {CFG['models'][mid]['path']}.")
+        raise HTTPException(400, f"The model file {CFG['models'][mid]['path']} is missing.")
 
 
 @app.get("/api/state")
