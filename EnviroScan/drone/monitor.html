@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>EnviroScan virtual drone</title>
+<style>
+body{margin:0;height:100vh;display:grid;grid-template-rows:auto 1fr auto;background:#13201a;color:#eef3ee;
+font:17px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif}
+header,footer{padding:16px 24px;display:flex;gap:28px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:20px;margin:0}#link{margin-left:auto}main{position:relative;min-height:0;display:grid;place-items:center;padding:0 24px}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}#wait{font-size:26px;text-align:center;max-width:24em}
+b{font-size:22px;font-variant-numeric:tabular-nums}#bar{height:6px;background:#2f4438;border-radius:3px;flex:1 1 200px}
+#bar i{display:block;height:100%;width:0;background:#ff7a3d;border-radius:3px}
+</style>
+<header><h1>Virtual drone</h1><span id="flight"></span><span id="link">Starting</span></header>
+<main><div id="wait"></div><img id="v" alt="Video being sent to the ground station"></main>
+<footer><span><b id="t">0.0</b> s</span><div id="bar"><i></i></div><span>Litter reported by ground station: <b id="n">0</b></span></footer>
+<script>
+const $=i=>document.getElementById(i);let url;
+function go(){const w=new WebSocket(`ws://${location.host}/monitor`);w.binaryType='blob';
+w.onmessage=e=>{if(typeof e.data!=='string'){const u=URL.createObjectURL(e.data);$('v').src=u;$('v').style.display='block';
+$('wait').style.display='none';if(url)URL.revokeObjectURL(url);url=u;return}
+const s=JSON.parse(e.data);$('flight').textContent=`Flight: ${s.flight}`;$('t').textContent=s.t.toFixed(1);$('n').textContent=s.count;
+$('bar').firstChild.style.width=100*s.t/s.duration+'%';
+$('link').textContent=s.connected?(s.playing?'Streaming to ground station':'Connected, not playing'):'Waiting for ground station';
+$('wait').textContent=`Press Live video on the ground station, or type this address there: ${s.addresses.join(' or ')}`};
+w.onclose=()=>{$('link').textContent='Drone program stopped';setTimeout(go,1500)}}go()
+</script></html>

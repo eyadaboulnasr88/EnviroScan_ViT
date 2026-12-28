@@ -1,0 +1,12 @@
+# Ground station laptop
+ultralytics>=8.4.216
+fastapi
+uvicorn[standard]
+websockets>=14
+python-multipart
+pyyaml
+opencv-python>=4.9
+numpy
+# tests
+pytest
+httpx

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnviroScan</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/vendor/leaflet.css"><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#live"><img src="/static/icon.svg" alt="" width="28" height="28">EnviroScan</a>
+  <nav aria-label="Main">
+    <a href="#live">Live video</a><a href="#upload">Photo or video</a><a href="#survey">Dashboard</a><a href="#phone">Phone camera</a>
+  </nav>
+  <label class="model">Model <select id="model"></select></label>
+</header>
+
+<main>
+<section id="live" class="view">
+  <div class="stage">
+    <div class="screen" id="screen">
+      <canvas id="video" aria-label="Live video with detected litter"></canvas>
+      <div class="panel" id="connect">
+        <h1>Connect to the virtual drone</h1>
+        <p id="found" role="status">Looking for a drone on this network</p>
+        <div id="drones"></div>
+        <button class="primary big" id="go" type="button">Live video</button>
+        <div class="or"><span>or, with one laptop</span></div>
+        <label id="flightWrap" hidden>Flight <select id="flightPick"></select></label>
+        <button class="big second" id="goLocal" type="button">Use this laptop as the drone</button>
+        <details><summary>Type the address, or change the start point</summary>
+          <label>Drone address <input id="address" placeholder="192.168.1.20:8765" autocomplete="off" spellcheck="false"></label>
+          <div class="row"><label>Latitude <input id="lat" inputmode="decimal"></label>
+          <label>Longitude <input id="lon" inputmode="decimal"></label>
+          <label>Heading <input id="heading" inputmode="numeric"></label></div>
+          <p class="note">You can also click the map to choose the start point.</p>
+        </details>
+        <p class="error" id="liveError" role="alert"></p>
+      </div>
+      <div class="hud" id="hud" hidden>
+        <span id="phase"></span><span id="clock"></span><span id="speed"></span><span id="alt"></span>
+      </div>
+    </div>
+    <div class="mapbox"><div id="map"></div><span class="sim">Simulated location</span></div>
+  </div>
+  <div class="controls" id="controls" hidden>
+    <button id="pause" type="button">Pause</button><button id="stop" type="button">End flight</button><a class="button" id="droneScreen" target="_blank" rel="noopener">Open drone screen</a>
+    <div class="progress"><i id="flown"></i></div>
+    <a class="button primary" id="open" hidden>Open dashboard</a><button id="again" type="button" hidden>Fly again</button>
+  </div>
+  <div class="figures" id="liveFigures"></div>
+  <div class="feedhead"><h2>Latest finds</h2></div>
+  <div class="feed" id="feed"></div>
+</section>
+
+<section id="upload" class="view narrow">
+  <h1>Check a photo or video</h1>
+  <form id="uploadForm">
+    <label class="drop" id="drop"><input type="file" id="file" accept="image/*,video/*,.heic,.mov" required>
+      <strong id="fileName">Choose a file or drop it here</strong><span>JPG, PNG, HEIC, MP4 or MOV, filmed facing straight down</span></label>
+    <div class="row">
+      <label>Camera height (metres) <input id="height" type="number" min="0.5" max="200" step="0.1" required></label>
+      <label>Camera <select id="lens"><option value="0.5">iPhone, 0.5x lens</option><option value="1">iPhone, 1x lens</option><option value="custom">Other camera</option></select></label>
+      <label id="cmWrap" hidden>Centimetres per pixel <input id="cm" type="number" min="0.02" max="50" step="0.01"></label>
+    </div>
+    <p class="note">Height sets how large litter appears to the model. A wrong height gives poor results.</p>
+    <button class="primary" id="send">Find litter</button>
+    <div id="job" hidden><div class="progress"><i id="jobBar"></i></div><p id="jobText" role="status"></p></div>
+    <p class="error" id="uploadError" role="alert"></p>
+  </form>
+</section>
+
+<section id="survey" class="view">
+  <div class="surveybar">
+    <label>Survey <select id="pick"></select></label>
+    <span id="about"></span>
+    <div class="exports"><a class="button" id="csv">CSV</a><a class="button" id="geo">GeoJSON</a><a class="button" id="media" download>Annotated video</a><button id="print" type="button">Print report</button><button id="del" type="button">Delete</button></div>
+  </div>
+  <div id="empty" class="emptybox" hidden><h1>No surveys yet</h1><p>Fly the virtual drone or check a photo or video. The results appear here.</p><a class="button primary" href="#live">Live video</a></div>
+  <div id="surveyBody">
+    <div class="figures" id="figures"></div>
+    <div class="cols">
+      <div class="mapcol" id="mapcol"><div class="layers" role="group" aria-label="Map layers">
+        <label><input type="checkbox" id="lGround" checked> Ground image</label>
+        <label><input type="checkbox" id="lHot"> Hotspots</label>
+        <label><input type="checkbox" id="lRoute"> Clean-up route</label><span id="routeText"></span></div>
+        <div class="mapbox tall"><div id="map2"></div><span class="sim">Simulated location</span></div></div>
+      <img id="photo" alt="Photo with detected litter" hidden>
+      <div class="charts">
+        <figure id="timeFig"><figcaption>Unique litter found over the flight</figcaption><div id="chartTime"></div></figure>
+        <figure><figcaption>Litter by size</figcaption><div id="chartSize"></div></figure>
+        <figure id="hotFig"><figcaption>Most littered spots, 2 by 2 metres</figcaption><div id="chartHot"></div></figure>
+      </div>
+    </div>
+    <div class="feedhead"><h2>Every find</h2>
+      <label>Show <select id="filter"><option value="all">All</option><option value="new">Not reviewed</option><option value="confirmed">Confirmed</option><option value="rejected">Not litter</option></select></label>
+      <label>Sort <select id="sort"><option value="id">In order found</option><option value="conf">Lowest confidence first</option><option value="size">Largest first</option></select></label>
+      <span class="note">Marking a find as not litter removes it from the total.</span></div>
+    <div class="feed grid" id="gallery"></div><button id="more" type="button" hidden>Show more</button>
+  </div>
+</section>
+
+<section id="phone" class="view narrow">
+  <div class="construction"><span class="stripe"></span><h1>Phone camera is under construction</h1>
+  <p>This page will use a phone on a selfie stick as the drone and find litter while you walk. For now, the virtual drone replays a recorded walk.</p>
+  <a class="button primary" href="#live">Go to live video</a></div>
+</section>
+</main>
+<div id="tip" role="status"></div>
+<script src="/static/vendor/leaflet.js"></script><script src="/static/app.js"></script>
+</body></html>

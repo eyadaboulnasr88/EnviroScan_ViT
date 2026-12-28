@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+# large or personal files: copy these between laptops yourself
+models/*
+!models/README.md
+data/
+drone/flights/*
