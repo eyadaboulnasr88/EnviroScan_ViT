@@ -1,0 +1,15 @@
+<?xml version='1.0'?>
+<sdf version='1.9'>
+<model name='heliopolis_street'>
+  <static>true</static>
+  <link name='link'>
+    <collision name='collision'><geometry><plane><normal>0 0 1</normal><size>400 400</size></plane></geometry></collision>
+    <visual name='ground'><geometry><mesh><uri>model://heliopolis_street/meshes/ground.obj</uri></mesh></geometry><material><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>model://helio_materials/textures/sand.png</albedo_map><roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='asphalt'><geometry><mesh><uri>model://heliopolis_street/meshes/asphalt.obj</uri></mesh></geometry><material><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>model://helio_materials/textures/asphalt.png</albedo_map><roughness>0.95</roughness><metalness>0</metalness></metal></pbr></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='markings'><geometry><mesh><uri>model://heliopolis_street/meshes/markings.obj</uri></mesh></geometry><material><ambient>0.92 0.92 0.88 1.0</ambient><diffuse>0.92 0.92 0.88 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='median'><geometry><mesh><uri>model://heliopolis_street/meshes/median.obj</uri></mesh></geometry><material><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>model://helio_materials/textures/median.png</albedo_map><roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='sidewalk'><geometry><mesh><uri>model://heliopolis_street/meshes/sidewalk.obj</uri></mesh></geometry><material><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>model://helio_materials/textures/sidewalk.png</albedo_map><roughness>0.8</roughness><metalness>0</metalness></metal></pbr></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='curbs'><geometry><mesh><uri>model://heliopolis_street/meshes/curbs.obj</uri></mesh></geometry><material><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>model://helio_materials/textures/curb.png</albedo_map><roughness>0.7</roughness><metalness>0</metalness></metal></pbr></material><cast_shadows>false</cast_shadows></visual>
+  </link>
+</model>
+</sdf>

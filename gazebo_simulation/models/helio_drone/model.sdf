@@ -1,0 +1,48 @@
+<?xml version='1.0'?>
+<sdf version='1.9'>
+<model name='helio_drone'>
+  <link name='base_link'>
+    <gravity>false</gravity>                       <!-- don't fall: fly_route.py decides the height -->
+    <inertial><mass>1.2</mass>
+      <inertia><ixx>0.01</ixx><iyy>0.01</iyy><izz>0.02</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+    </inertial>
+    <!-- No <collision>: it can't bump into anything, which is exactly what we want. -->
+        <visual name='body'><pose>0.000 0.000 0.170 0.0000 0.0000 0.0000</pose><geometry><box><size>0.28 0.18 0.09</size></box></geometry><material><ambient>0.12 0.12 0.13 1.0</ambient><diffuse>0.12 0.12 0.13 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='top_shell'><pose>0.000 0.000 0.230 0.0000 0.0000 0.0000</pose><geometry><box><size>0.22 0.14 0.03</size></box></geometry><material><ambient>0.85 0.85 0.87 1.0</ambient><diffuse>0.85 0.85 0.87 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='arm1'><pose>0.000 0.000 0.180 0.0000 0.0000 0.7854</pose><geometry><box><size>0.62 0.035 0.025</size></box></geometry><material><ambient>0.55 0.56 0.58 1.0</ambient><diffuse>0.55 0.56 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='arm2'><pose>0.000 0.000 0.180 0.0000 0.0000 -0.7854</pose><geometry><box><size>0.62 0.035 0.025</size></box></geometry><material><ambient>0.55 0.56 0.58 1.0</ambient><diffuse>0.55 0.56 0.58 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='skid_l'><pose>0.000 0.090 0.010 0.0000 0.0000 0.0000</pose><geometry><box><size>0.3 0.02 0.02</size></box></geometry><material><ambient>0.12 0.12 0.13 1.0</ambient><diffuse>0.12 0.12 0.13 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='skid_r'><pose>0.000 -0.090 0.010 0.0000 0.0000 0.0000</pose><geometry><box><size>0.3 0.02 0.02</size></box></geometry><material><ambient>0.12 0.12 0.13 1.0</ambient><diffuse>0.12 0.12 0.13 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='leg_l'><pose>0.000 0.090 0.075 0.0000 0.0000 0.0000</pose><geometry><box><size>0.02 0.02 0.13</size></box></geometry><material><ambient>0.12 0.12 0.13 1.0</ambient><diffuse>0.12 0.12 0.13 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='leg_r'><pose>0.000 -0.090 0.075 0.0000 0.0000 0.0000</pose><geometry><box><size>0.02 0.02 0.13</size></box></geometry><material><ambient>0.12 0.12 0.13 1.0</ambient><diffuse>0.12 0.12 0.13 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='led_front'><pose>0.145 0.000 0.170 0.0000 0.0000 0.0000</pose><geometry><box><size>0.02 0.06 0.02</size></box></geometry><material><ambient>1.0 0.1 0.1 1.0</ambient><diffuse>1.0 0.1 0.1 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='prop0'><pose>0.156 0.156 0.205 0.0000 0.0000 0.0000</pose><geometry><cylinder><radius>0.12</radius><length>0.008</length></cylinder></geometry><material><ambient>0.75 0.75 0.78 0.6</ambient><diffuse>0.75 0.75 0.78 0.6</diffuse><specular>0.1 0.1 0.1 1</specular></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='prop1'><pose>-0.156 0.156 0.205 0.0000 0.0000 0.0000</pose><geometry><cylinder><radius>0.12</radius><length>0.008</length></cylinder></geometry><material><ambient>0.75 0.75 0.78 0.6</ambient><diffuse>0.75 0.75 0.78 0.6</diffuse><specular>0.1 0.1 0.1 1</specular></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='prop2'><pose>-0.156 -0.156 0.205 0.0000 0.0000 0.0000</pose><geometry><cylinder><radius>0.12</radius><length>0.008</length></cylinder></geometry><material><ambient>0.75 0.75 0.78 0.6</ambient><diffuse>0.75 0.75 0.78 0.6</diffuse><specular>0.1 0.1 0.1 1</specular></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='prop3'><pose>0.156 -0.156 0.205 0.0000 0.0000 0.0000</pose><geometry><cylinder><radius>0.12</radius><length>0.008</length></cylinder></geometry><material><ambient>0.75 0.75 0.78 0.6</ambient><diffuse>0.75 0.75 0.78 0.6</diffuse><specular>0.1 0.1 0.1 1</specular></material><cast_shadows>false</cast_shadows></visual>
+    
+    <!-- DOWNWARD CAMERA. A camera looks along its own +x axis; pitching it
+         +90 deg (1.5708 rad) turns +x to point straight down. The top of the
+         image is then the drone's front. -->
+    <sensor name="camera" type="camera">
+      <pose>0.000 0.000 0.100 0.0000 1.5708 0.0000</pose>
+      <always_on>true</always_on>
+      <update_rate>10</update_rate>              <!-- 10 fps: plenty for YOLO on a CPU, cheap to render -->
+      <topic>/heliopolis/drone/camera</topic>
+      <camera>
+        <horizontal_fov>1.2</horizontal_fov>      <!-- ~69 deg, like a typical drone camera -->
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.1</near><far>300</far></clip>
+      </camera>
+    </sensor>
+
+    <!-- GPS. The NavSat system (in the world) converts this link's position
+         into latitude/longitude using the world's <spherical_coordinates>. -->
+    <sensor name="navsat" type="navsat">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>                <!-- 5 Hz: enough for a smooth map marker -->
+      <topic>/heliopolis/drone/navsat</topic>
+    </sensor>
+  </link>
+</model>
+</sdf>

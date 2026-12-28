@@ -1,0 +1,21 @@
+<?xml version='1.0'?>
+<sdf version='1.9'>
+<model name='heliopolis_block_b'>
+  <static>true</static>
+  <link name='link'>
+    <collision name='collision'><pose>0.000 6.000 20.250 0.0000 0.0000 0.0000</pose><geometry><box><size>16 12.0 40.5</size></box></geometry></collision>
+    <visual name='ground_floor'><geometry><mesh><uri>model://heliopolis_block_b/meshes/ground_floor.obj</uri></mesh></geometry><material><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>model://helio_materials/textures/arcade_ochre.png</albedo_map><roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material></visual>
+    <visual name='upper_floors'><geometry><mesh><uri>model://heliopolis_block_b/meshes/upper_floors.obj</uri></mesh></geometry><material><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>model://helio_materials/textures/facade_ochre.png</albedo_map><roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material></visual>
+    <visual name='balconies'><geometry><mesh><uri>model://heliopolis_block_b/meshes/balconies.obj</uri></mesh></geometry><material><ambient>0.8 0.595 0.419 1.0</ambient><diffuse>0.8 0.595 0.419 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='railings'><geometry><mesh><uri>model://heliopolis_block_b/meshes/railings.obj</uri></mesh></geometry><material><ambient>0.12 0.12 0.12 1.0</ambient><diffuse>0.12 0.12 0.12 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='ledge'><pose>0.000 6.000 4.500 0.0000 0.0000 0.0000</pose><geometry><box><size>16.3 12.3 0.3</size></box></geometry><material><ambient>0.8 0.595 0.419 1.0</ambient><diffuse>0.8 0.595 0.419 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='cornice'><pose>0.000 6.000 40.800 0.0000 0.0000 0.0000</pose><geometry><box><size>16.6 12.6 0.6</size></box></geometry><material><ambient>0.8 0.595 0.419 1.0</ambient><diffuse>0.8 0.595 0.419 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='roof'><geometry><mesh><uri>model://heliopolis_block_b/meshes/roof.obj</uri></mesh></geometry><material><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><pbr><metal><albedo_map>model://helio_materials/textures/roof.png</albedo_map><roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material><cast_shadows>false</cast_shadows></visual>
+    <visual name='stair_hut'><pose>4.000 7.200 42.300 0.0000 0.0000 0.0000</pose><geometry><box><size>3 3 2.4</size></box></geometry><material><ambient>0.86 0.64 0.45 1.0</ambient><diffuse>0.86 0.64 0.45 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='tank1'><pose>-4.000 8.400 41.700 0.0000 0.0000 0.0000</pose><geometry><cylinder><radius>0.6</radius><length>1.2</length></cylinder></geometry><material><ambient>0.08 0.08 0.08 1.0</ambient><diffuse>0.08 0.08 0.08 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='tank2'><pose>-2.400 8.400 41.700 0.0000 0.0000 0.0000</pose><geometry><cylinder><radius>0.6</radius><length>1.2</length></cylinder></geometry><material><ambient>0.85 0.85 0.82 1.0</ambient><diffuse>0.85 0.85 0.82 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='dish'><pose>6.000 2.000 41.700 0.6000 0.0000 0.0000</pose><geometry><cylinder><radius>0.45</radius><length>0.05</length></cylinder></geometry><material><ambient>0.9 0.9 0.9 1.0</ambient><diffuse>0.9 0.9 0.9 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='ac_unit'><pose>-6.000 10.000 41.400 0.0000 0.0000 0.0000</pose><geometry><box><size>0.9 0.6 0.6</size></box></geometry><material><ambient>0.75 0.75 0.72 1.0</ambient><diffuse>0.75 0.75 0.72 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+  </link>
+</model>
+</sdf>

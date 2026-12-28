@@ -1,0 +1,10 @@
+<?xml version='1.0'?>
+<sdf version='1.9'>
+<model name='litter_paper'>
+  <static>true</static>
+  <link name='link'>
+    
+    <visual name='visual'><pose>0.000 0.000 0.002 0.0000 0.0000 0.0000</pose><geometry><box><size>0.3 0.21 0.004</size></box></geometry><material><ambient>0.93 0.92 0.88 1.0</ambient><diffuse>0.93 0.92 0.88 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material><cast_shadows>false</cast_shadows></visual>
+  </link>
+</model>
+</sdf>

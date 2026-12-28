@@ -1,0 +1,13 @@
+<?xml version='1.0'?>
+<sdf version='1.9'>
+<model name='street_lamp'>
+  <static>true</static>
+  <link name='link'>
+    
+    <visual name='pole'><pose>0.000 0.000 4.000 0.0000 0.0000 0.0000</pose><geometry><cylinder><radius>0.09</radius><length>8</length></cylinder></geometry><material><ambient>0.25 0.27 0.28 1.0</ambient><diffuse>0.25 0.27 0.28 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='arms'><pose>0.000 0.000 7.900 0.0000 0.0000 0.0000</pose><geometry><box><size>0.08 3.0 0.08</size></box></geometry><material><ambient>0.25 0.27 0.28 1.0</ambient><diffuse>0.25 0.27 0.28 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='head1'><pose>0.000 1.500 7.850 0.0000 0.0000 0.0000</pose><geometry><box><size>0.35 0.6 0.12</size></box></geometry><material><ambient>0.85 0.85 0.8 1.0</ambient><diffuse>0.85 0.85 0.8 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    <visual name='head2'><pose>0.000 -1.500 7.850 0.0000 0.0000 0.0000</pose><geometry><box><size>0.35 0.6 0.12</size></box></geometry><material><ambient>0.85 0.85 0.8 1.0</ambient><diffuse>0.85 0.85 0.8 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+  </link>
+</model>
+</sdf>
